@@ -1,0 +1,8 @@
+Things you should be able to explain from the tables
+
+Which ID dominates dos, and what share of the file is it? (Compare it with the share of the same ID in normal.)
+How does the distinct IDs count of fuzzy compare with the others? Why?
+Is frames/s higher in the attack files than in normal? By how much for DoS? Is that consistent with a flood?
+Do gear and rpm have more or fewer injected frames than dos? What does that tell you about how hard they are to detect?
+Which DLC values occur, and what share is DLC 8?
+Do the top 10 IDs of normal match those of the R frames in the attack files? (This tells you whether the car's traffic is the same across recordings.)
