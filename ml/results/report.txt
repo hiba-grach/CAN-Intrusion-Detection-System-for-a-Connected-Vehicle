@@ -1,4 +1,4 @@
-Things you should be able to explain from the tables
+************************************ Things i should be able to explain from the tables **************************
 
 Which ID dominates dos, and what share of the file is it? (Compare it with the share of the same ID in normal.)
 How does the distinct IDs count of fuzzy compare with the others? Why?
@@ -6,3 +6,45 @@ Is frames/s higher in the attack files than in normal? By how much for DoS? Is t
 Do gear and rpm have more or fewer injected frames than dos? What does that tell you about how hard they are to detect?
 Which DLC values occur, and what share is DLC 8?
 Do the top 10 IDs of normal match those of the R frames in the attack files? (This tells you whether the car's traffic is the same across recordings.)
+
+************************************ Mean vs median: one huge gap (a pause in logging) inflates the mean but not the median. For periods, trust the median.
+Standard deviation (std) and CV (std ÷ mean): CV measures how steady a period is. Below about 0.1 is very regular, and above about 1 is irregular or event-driven.
+Percentile (p99): the value below which 99% of the data falls. Use it to ignore rare outliers in plots.
+Jitter: the small variation of a period around its nominal value. Real ECUs always have it.
+Histogram: counts how many values fall in each range. A periodic message shows one sharp peak.
+Time bins: cut time into equal slices and count frames in each. (t // 0.1) gives the bin number of each frame, and np.bincount counts frames per bin.
+Why the three byte types matter: a data byte can be constant, slowly changing (a sensor), a counter (+1 each frame, wrapping at 255), or noisy or jumpy (a checksum or fast signal). You will classify bytes this way.
+
+************************************ 04-normal-traffic.ipynb - cell 7 ***********************************
+We cut at p99 so a few giant gaps don't squash the plot. A sharp peak means a clean period, and a wide or double peak means jitter or a mixed timer.
+
+************************************ 04-normal-traffic.ipynb - cell 10 ***********************************
+How to classify each byte:
+
+unique = 1: constant.
+Few unique values and share_unchanged high: slowly changing (a sensor or state).
+share_plus1 close to 1: counter.
+Many unique values and low share_unchanged: fast-changing or noisy (a signal or a checksum).
+
+************************************ 05-attacks.ipynb - cell 5 ***********************************
+if R inside is far below R outside, normal frames are squeezed out (the DoS signature). If total inside is well above total outside, the bus load jumps. Bins at burst edges are partly mixed, which is a small error you can mention.
+
+************************************ 06-windows-and-bench.ipynb ***********************************
+Rule A, "attack if at least one T frame is inside": simple, and true to reality (an attacker was active). The cost is that windows at burst edges, with one T among many R, are labelled attack but look almost normal. These are the hardest windows, and they cap your recall.
+Rule B, "attack if T is at least 50%": cleaner labels, but a spoofing window with 1 T frame among 5 normal ones counts as normal, so the model is taught to ignore weak attacks.
+Class balance: read the table. If attack windows are a small share, plain accuracy is meaningless (Step 1, Q7), so you will use recall, precision and false-positive rate.
+Latency link: the live decision uses 2 to 3 consecutive windows, so 3 × 50 ms = 150 ms, far below your 1 s goal.
+
+************************************ table ***********************************
+				HCRL			 bench
+Distinct IDs		06 - last cell			2 to 4
+Frames per 50 ms	06 - last cell			about 3.5
+Timing			real ECU jitter			ESP32 FreeRTOS timers (very regular)
+Values			real engine signals		potentiometer, small motor
+Attacker		recorded injection tool		your ESP32 or USB-CAN
+
+************************************ Conclusions to record ***********************************
+A model trained on HCRL cannot be copied to the bench. IDs, rates and counts are on a different scale, so a fixed threshold like "more than 90 frames" would never trigger on the bench.
+HCRL is for developing and benchmarking the method (features, labelling, metrics). The deployed model must be trained on bench recordings from Person A.
+A 50 ms window holds only 3 to 4 frames on the bench. Count-based features will be very coarse there. Raise this with the team now: you may need a longer window (100 to 200 ms), and it must be agreed in contracts.md because it changes C's code.
+Idea for Step 3: favour features that are less scale-dependent, such as the share of IDs never seen in normal traffic, or the rate of each ID compared with its own baseline.
