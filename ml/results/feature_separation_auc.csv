@@ -1,73 +1,73 @@
-attack,W_ms,feature,auc,attack_is
-dos,50,n_frames,0.926,lower
-dos,50,n_unique_ids,0.951,lower
-dos,50,unknown_share,1.0,higher
-dos,50,max_id_share,1.0,higher
-dos,50,id_entropy,0.998,lower
-dos,50,gap_min_us,0.908,higher
-dos,50,gap_std_us,0.923,higher
-dos,50,same_payload_share,0.99,higher
-dos,50,rate_dev_rel,1.0,higher
-dos,100,n_frames,0.933,lower
-dos,100,n_unique_ids,0.941,lower
-dos,100,unknown_share,1.0,higher
-dos,100,max_id_share,0.999,higher
-dos,100,id_entropy,0.993,lower
-dos,100,gap_min_us,0.872,higher
-dos,100,gap_std_us,0.957,higher
-dos,100,same_payload_share,0.996,higher
-dos,100,rate_dev_rel,1.0,higher
-fuzzy,50,n_frames,0.886,lower
-fuzzy,50,n_unique_ids,0.509,higher
-fuzzy,50,unknown_share,1.0,higher
-fuzzy,50,max_id_share,0.693,higher
-fuzzy,50,id_entropy,0.52,higher
-fuzzy,50,gap_min_us,0.687,higher
-fuzzy,50,gap_std_us,0.8,higher
-fuzzy,50,same_payload_share,0.985,lower
-fuzzy,50,rate_dev_rel,0.999,higher
-fuzzy,100,n_frames,0.902,lower
-fuzzy,100,n_unique_ids,0.692,higher
-fuzzy,100,unknown_share,1.0,higher
-fuzzy,100,max_id_share,0.583,higher
-fuzzy,100,id_entropy,0.729,higher
-fuzzy,100,gap_min_us,0.684,higher
-fuzzy,100,gap_std_us,0.9,higher
-fuzzy,100,same_payload_share,0.996,lower
-fuzzy,100,rate_dev_rel,0.999,higher
-gear,50,n_frames,0.527,higher
-gear,50,n_unique_ids,0.718,lower
-gear,50,unknown_share,0.5,higher
-gear,50,max_id_share,1.0,higher
-gear,50,id_entropy,0.998,lower
-gear,50,gap_min_us,0.532,higher
-gear,50,gap_std_us,0.547,higher
-gear,50,same_payload_share,0.973,higher
-gear,50,rate_dev_rel,0.999,higher
-gear,100,n_frames,0.53,higher
-gear,100,n_unique_ids,0.762,lower
-gear,100,unknown_share,0.5,higher
-gear,100,max_id_share,1.0,higher
-gear,100,id_entropy,0.999,lower
-gear,100,gap_min_us,0.527,higher
-gear,100,gap_std_us,0.565,higher
-gear,100,same_payload_share,0.985,higher
-gear,100,rate_dev_rel,0.999,higher
-rpm,50,n_frames,0.616,higher
-rpm,50,n_unique_ids,0.686,lower
-rpm,50,unknown_share,0.5,higher
-rpm,50,max_id_share,1.0,higher
-rpm,50,id_entropy,0.998,lower
-rpm,50,gap_min_us,0.546,lower
-rpm,50,gap_std_us,0.532,lower
-rpm,50,same_payload_share,0.978,higher
-rpm,50,rate_dev_rel,0.999,higher
-rpm,100,n_frames,0.622,higher
-rpm,100,n_unique_ids,0.727,lower
-rpm,100,unknown_share,0.5,higher
-rpm,100,max_id_share,1.0,higher
-rpm,100,id_entropy,0.999,lower
-rpm,100,gap_min_us,0.525,lower
-rpm,100,gap_std_us,0.52,lower
-rpm,100,same_payload_share,0.991,higher
-rpm,100,rate_dev_rel,0.999,higher
+attack,W_ms,feature,auc,attack_is,scope
+dos,50,n_frames,0.926,lower,within_attack_recording; exploratory; no held-out test
+dos,50,n_unique_ids,0.951,lower,within_attack_recording; exploratory; no held-out test
+dos,50,unknown_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+dos,50,max_id_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+dos,50,id_entropy,0.998,lower,within_attack_recording; exploratory; no held-out test
+dos,50,gap_min_us,0.908,higher,within_attack_recording; exploratory; no held-out test
+dos,50,gap_std_us,0.923,higher,within_attack_recording; exploratory; no held-out test
+dos,50,same_payload_share,0.99,higher,within_attack_recording; exploratory; no held-out test
+dos,50,rate_dev_rel,1.0,higher,within_attack_recording; exploratory; no held-out test
+dos,100,n_frames,0.933,lower,within_attack_recording; exploratory; no held-out test
+dos,100,n_unique_ids,0.941,lower,within_attack_recording; exploratory; no held-out test
+dos,100,unknown_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+dos,100,max_id_share,0.999,higher,within_attack_recording; exploratory; no held-out test
+dos,100,id_entropy,0.993,lower,within_attack_recording; exploratory; no held-out test
+dos,100,gap_min_us,0.872,higher,within_attack_recording; exploratory; no held-out test
+dos,100,gap_std_us,0.957,higher,within_attack_recording; exploratory; no held-out test
+dos,100,same_payload_share,0.996,higher,within_attack_recording; exploratory; no held-out test
+dos,100,rate_dev_rel,1.0,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,n_frames,0.886,lower,within_attack_recording; exploratory; no held-out test
+fuzzy,50,n_unique_ids,0.509,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,unknown_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,max_id_share,0.693,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,id_entropy,0.52,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,gap_min_us,0.687,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,gap_std_us,0.8,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,50,same_payload_share,0.985,lower,within_attack_recording; exploratory; no held-out test
+fuzzy,50,rate_dev_rel,0.999,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,n_frames,0.902,lower,within_attack_recording; exploratory; no held-out test
+fuzzy,100,n_unique_ids,0.692,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,unknown_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,max_id_share,0.583,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,id_entropy,0.729,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,gap_min_us,0.684,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,gap_std_us,0.9,higher,within_attack_recording; exploratory; no held-out test
+fuzzy,100,same_payload_share,0.996,lower,within_attack_recording; exploratory; no held-out test
+fuzzy,100,rate_dev_rel,0.999,higher,within_attack_recording; exploratory; no held-out test
+gear,50,n_frames,0.527,higher,within_attack_recording; exploratory; no held-out test
+gear,50,n_unique_ids,0.718,lower,within_attack_recording; exploratory; no held-out test
+gear,50,unknown_share,0.5,none,within_attack_recording; exploratory; no held-out test
+gear,50,max_id_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+gear,50,id_entropy,0.998,lower,within_attack_recording; exploratory; no held-out test
+gear,50,gap_min_us,0.532,higher,within_attack_recording; exploratory; no held-out test
+gear,50,gap_std_us,0.547,higher,within_attack_recording; exploratory; no held-out test
+gear,50,same_payload_share,0.973,higher,within_attack_recording; exploratory; no held-out test
+gear,50,rate_dev_rel,0.999,higher,within_attack_recording; exploratory; no held-out test
+gear,100,n_frames,0.53,higher,within_attack_recording; exploratory; no held-out test
+gear,100,n_unique_ids,0.762,lower,within_attack_recording; exploratory; no held-out test
+gear,100,unknown_share,0.5,none,within_attack_recording; exploratory; no held-out test
+gear,100,max_id_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+gear,100,id_entropy,0.999,lower,within_attack_recording; exploratory; no held-out test
+gear,100,gap_min_us,0.527,higher,within_attack_recording; exploratory; no held-out test
+gear,100,gap_std_us,0.565,higher,within_attack_recording; exploratory; no held-out test
+gear,100,same_payload_share,0.985,higher,within_attack_recording; exploratory; no held-out test
+gear,100,rate_dev_rel,0.999,higher,within_attack_recording; exploratory; no held-out test
+rpm,50,n_frames,0.616,higher,within_attack_recording; exploratory; no held-out test
+rpm,50,n_unique_ids,0.686,lower,within_attack_recording; exploratory; no held-out test
+rpm,50,unknown_share,0.5,none,within_attack_recording; exploratory; no held-out test
+rpm,50,max_id_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+rpm,50,id_entropy,0.998,lower,within_attack_recording; exploratory; no held-out test
+rpm,50,gap_min_us,0.546,lower,within_attack_recording; exploratory; no held-out test
+rpm,50,gap_std_us,0.532,lower,within_attack_recording; exploratory; no held-out test
+rpm,50,same_payload_share,0.978,higher,within_attack_recording; exploratory; no held-out test
+rpm,50,rate_dev_rel,0.999,higher,within_attack_recording; exploratory; no held-out test
+rpm,100,n_frames,0.622,higher,within_attack_recording; exploratory; no held-out test
+rpm,100,n_unique_ids,0.727,lower,within_attack_recording; exploratory; no held-out test
+rpm,100,unknown_share,0.5,none,within_attack_recording; exploratory; no held-out test
+rpm,100,max_id_share,1.0,higher,within_attack_recording; exploratory; no held-out test
+rpm,100,id_entropy,0.999,lower,within_attack_recording; exploratory; no held-out test
+rpm,100,gap_min_us,0.525,lower,within_attack_recording; exploratory; no held-out test
+rpm,100,gap_std_us,0.52,lower,within_attack_recording; exploratory; no held-out test
+rpm,100,same_payload_share,0.991,higher,within_attack_recording; exploratory; no held-out test
+rpm,100,rate_dev_rel,0.999,higher,within_attack_recording; exploratory; no held-out test

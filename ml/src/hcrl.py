@@ -70,12 +70,20 @@ def build_windows(df, W_ms, base_rate, gap_us=100_000):
     gap = np.r_[np.nan, np.diff(t)].astype(float)             # µs since the previous frame (any ID)
     gap[np.r_[True, seg[1:] != seg[:-1]]] = np.nan            # first frame of a segment: no gap
 
+    dlc = df["dlc"].to_numpy().astype(np.int64)
     payload = np.zeros(n, dtype=np.uint64)                    # 8 bytes packed in one exact integer
     for i, c in enumerate(B):
         payload |= df[c].to_numpy().astype(np.uint64) << np.uint64(8 * i)
     order = np.argsort(cid, kind="stable")                    # keeps time order inside each ID
     ps, cs = payload[order], cid[order]
-    same_sorted = np.r_[False, (ps[1:] == ps[:-1]) & (cs[1:] == cs[:-1])]
+    ds, ss = dlc[order], seg[order]
+    same_sorted = np.r_[
+        False,
+        (ps[1:] == ps[:-1])
+        & (cs[1:] == cs[:-1])
+        & (ds[1:] == ds[:-1])
+        & (ss[1:] == ss[:-1]),
+    ]
     same = np.empty(n, dtype=bool)
     same[order] = same_sorted                                 # payload equals previous frame of same ID
 
@@ -120,9 +128,13 @@ def build_windows(df, W_ms, base_rate, gap_us=100_000):
 def add_burst_id(win, bursts, W_ms):
     """burst_id of the burst that overlaps each window (-1 if none)."""
     W = int(W_ms * 1000)
+    if bursts.empty:
+        win["burst_id"] = -1
+        return win
+
     s = bursts["start_us"].to_numpy(); e = bursts["end_us"].to_numpy()
     ts = win["t_start_us"].to_numpy()
-    i = np.searchsorted(s, ts + W, side="right") - 1
+    i = np.searchsorted(s, ts + W, side="left") - 1
     ok = (i >= 0) & (e[np.clip(i, 0, None)] >= ts)
     win["burst_id"] = np.where(ok, i, -1)
     return win
