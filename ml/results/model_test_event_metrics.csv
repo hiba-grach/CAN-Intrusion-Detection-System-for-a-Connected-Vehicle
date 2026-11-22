@@ -1,0 +1,6 @@
+source,quiet_windows,false_alarm_windows,false_alarms_per_hour,bursts,detected,delay_ms_median,delay_ms_p95,delay_ms_max
+dos,7069,82,417.6,60.0,60.0,200.0,200.0,200.0
+fuzzy,6643,89,482.31,60.0,60.0,200.0,200.0,300.0
+gear,6660,53,286.49,60.0,60.0,200.0,300.0,300.0
+normal,1003,0,0.0,,,,,
+rpm,6651,54,292.29,60.0,60.0,200.0,300.0,300.0

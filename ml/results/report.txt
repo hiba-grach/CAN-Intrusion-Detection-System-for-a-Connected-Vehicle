@@ -48,3 +48,76 @@ A model trained on HCRL cannot be copied to the bench. IDs, rates and counts are
 HCRL is for developing and benchmarking the method (features, labelling, metrics). The deployed model must be trained on bench recordings from Person A.
 A 50 ms window holds only 3 to 4 frames on the bench. Count-based features will be very coarse there. Raise this with the team now: you may need a longer window (100 to 200 ms), and it must be agreed in contracts.md because it changes C's code.
 Idea for Step 3: favour features that are less scale-dependent, such as the share of IDs never seen in normal traffic, or the rate of each ID compared with its own baseline.
+
+*************************************************Knowledge to pick up first **************************
+Time windows. Here the window is time-based and non-overlapping ("tumbling"): window k covers [k·W, (k+1)·W). A sliding window moves in smaller steps. Tumbling is simplest for C, so use it.
+Why features must be cheap and scale-free. The ESP32 computes them live. Shares and bounded values (0 to 1) transfer to your bench better than raw counts, because the bench has about 3.5 frames per 50 ms.
+Baseline and whitelist. The set of "normal" IDs and the expected rate per ID are learned from normal data only, and only from the training part. Learning them from everything is leakage.
+Shannon entropy. For ID shares p, entropy is −Σ p·log2(p). It is 0 when one ID dominates and high when IDs are spread.
+ROC AUC. The chance that a random attack window scores higher on a feature than a random normal window. 0.5 means no separation, 1.0 is perfect. Here it is only a screening tool, not a performance result.
+Spearman correlation. It measures how redundant two features are.
+Integer microseconds. The ESP32 has integer µs timestamps (esp_timer). If Python uses floats and C uses integers, test values won't match, so the reference works in integer µs.
+dtype traps. uint8 arithmetic wraps at 255, and uint64 converted to float64 loses digits. The code below avoids both.
+pandas. groupby(...).agg, np.bincount, np.searchsorted. Search "pandas groupby agg named aggregation" if unsure.
+
+**********************Bins at the edge of a gap are partly filled, which is a small error to mention.
+
+****************************
+Decision		Proposal				Reason
+
+Window type		Tumbling, time-based, 			Simplest for C
+			relative to the first 
+			frame after a start 
+			or gap
+
+Window length W		Compute 50 ms and 100 ms,		The bench has only about 3.5 frames 
+			decide with C and A			per 50 ms, so it may need 
+								100 to 200 ms
+
+Main label		Rule A: attack if at 			Rule B fails (finding 7)
+			least 1 T frame
+
+Stored with every	n_T, label_any, label_half 		You can change the rule later, and
+window		  	(T ≥ 50%), burst_id, t_start_us		Step 4 splits by burst
+
+Windows excluded	Empty windows, and the last 		They are recording gaps, not traffic
+			incomplete window of each segment
+
+Baseline		Whitelist and expected 			The normal-file windows after 60% stay 			rate per ID from the first 		out of training
+			60% of the normal file
+
+Bursts			max_gap = 1.0 s				300 per file
+
+
+*******************************************************************************************
+The first frame of a window gets its gap from the previous frame, even if that frame was in the previous window. This is exactly what the ESP32 can do.
+The payload comparison uses an exact uint64 and sorts instead of groupby.shift, so no precision is lost.
+rate_dev_rel is 0 when every known ID arrives exactly at its expected rate, and grows with deviations, including IDs that go missing.
+
+***************************A limitation for your report *********************************8
+HCRL spoofing is a flood of one identical frame. A stealthy spoof sent at the legitimate rate with plausible values would not be caught by these features. State this honestly.
+
+*********************** 07        last cell *********************88
+If nearly all are inside bursts, they belong to the attack signature and your timing features are partly seeing them. If they are spread evenly, they are a recording property. Write down which.
+-----------nearly all are inside bursts
+
+******************************************Knowledge to pick up first ******************************
+How a tree is trained. It picks the feature and threshold that best separates the classes (Gini impurity), then repeats on each side. max_depth and min_samples_leaf limit growth. A deeper tree fits the training data better and generalizes worse.
+Train, validation, test roles. Train fits the model. Validation picks depth and features. Test is touched once, at the end. If you change anything after seeing test results, the test is no longer honest.
+Burst-based time split. Neighbouring windows are near-copies, so a random split leaks. You split in time at the boundary between two bursts, so no burst is shared between train and test.
+Window metrics vs event metrics. Window metrics: recall, precision, F1, false-positive rate (FPR). Event metrics: was each burst detected, how many ms until the alarm, and how many false alarms per hour.
+The rule of three. If you miss 0 of N test bursts, the 95% upper bound on the true miss rate is about 3/N. With 60 test bursts per attack, that is about 5%. "100% detected" does not mean "always".
+float32 inside sklearn. Trees convert features to float32. The exported C code must compare in the same way
+
+**************************** 09  - cell 2 ********************************8
+Read the first printed line per file. It tells you whether the test split sits mostly after the big timestamp jump. If it does, write down that the test data is from a different part of the recording than the training data, which makes it a harder and more honest test.
+--------------after the big
+
+****************************** 
+Delay is measured from the start of the first window containing an injected frame, so it can be overestimated by up to one window (100 ms). Mention this in the report. The 2-of-3 rule means the minimum possible delay is 200 ms.
+
+*********************** 09 cell 5 ******************************
+Selection rule (write it down before looking): choose the smallest tree whose val_F1 is within 0.002 of the best, with the fewest features. Smaller means faster on the ESP32 and less overfitted. Also look at worst_recall: it is probably fuzzy.
+to choose 
+		features	depth	nodes	val_F1		worst_recall	worst_FPR
+9		short6		3	13	0.99780		0.99436		0.00405
