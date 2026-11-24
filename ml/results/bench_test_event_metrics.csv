@@ -1,0 +1,8 @@
+source,quiet_windows,false_alarm_windows,false_alarms_per_hour,bursts,detected,delay_ms_median,delay_ms_p95,delay_ms_max
+dos_max,633,0,0.0,8.0,8.0,200.0,200.0,200.0
+dos_mid,633,0,0.0,8.0,8.0,200.0,200.0,200.0
+fuzzy_high,633,0,0.0,8.0,8.0,200.0,200.0,200.0
+fuzzy_low,633,0,0.0,8.0,8.0,200.0,200.0,200.0
+normal,2398,0,0.0,,,,,
+spoof_high,633,0,0.0,8.0,8.0,200.0,200.0,200.0
+spoof_low,633,0,0.0,8.0,8.0,200.0,200.0,200.0
