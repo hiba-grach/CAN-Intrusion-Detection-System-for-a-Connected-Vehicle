@@ -1,0 +1,24 @@
+{
+  "features": [
+    "rate_dev_rel",
+    "max_id_share",
+    "unknown_share",
+    "same_payload_share",
+    "n_unique_ids",
+    "gap_std_us"
+  ],
+  "window_ms": 100,
+  "gap_us": 100000,
+  "max_depth": 3,
+  "min_samples_leaf": 50,
+  "random_state": 0,
+  "nodes": 13,
+  "sklearn": "1.9.1",
+  "pandas": "3.1.1",
+  "numpy": "2.4.6",
+  "classes": [
+    0,
+    1
+  ],
+  "split": "bursts 0-59% train, 60-79% val, 80-100% test; normal file by time 60/20/20"
+}
