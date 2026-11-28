@@ -1,34 +1,57 @@
-# HCRL Car-Hacking dataset: summary (Person B)
+# HCRL Car-Hacking dataset summary
 
-## 1. Source, citation, licence
-- Source: Hacking and Countermeasure Research Lab (HCRL), Korea University. URL: ...
-- Version / download date: ...
-- Citation (copy it exactly from the official page; I recall it being a 2020 paper by Song, Woo and Kim in Vehicular Communications, but verify): ...
-- Licence / terms of use: ... (quote the conditions, e.g. non-commercial or citation required)
-- Data is not committed to Git (see .gitignore).
+## Source and attribution
 
-## 2. Inventory
-(paste ml/results/inventory_summary.md)
-Comparison with the official description: ... differences and explanation: ...
+The files are from the Hacking and Countermeasure Research Lab (HCRL)
+Car-Hacking dataset. Record the exact download URL, version/date, required
+citation, and licence/terms from the official distribution before publishing
+results. These details have not been independently verified in this workspace;
+do not infer a licence or cite an unverified paper.
 
-## 3. Normal traffic
-- N distinct IDs; M periodic (CV < 0.1). Top IDs and periods: ...
-- Frames per 100 ms: mean X, p1 Y, p99 Z (stable / not stable).
-- Data bytes: constant / counter / sensor-like ... (figure: ml/results/figures/normal_gap_hist.png)
-- The unknown '000' field in the attack-free file: always 000 / other values ...
+## Parsed inventory
 
-## 4. Attacks
-| Attack | Bursts | Burst length | Injected ID(s) | Injection rate | Effect on normal frames | Detectability |
-(one row each, then 1 or 2 figures per attack from ml/results/figures)
+`ml/results/inventory_summary.csv` is the generated frame-level inventory. The
+current checked output contains:
 
-## 5. Loader pitfalls found
-- The flag shifts left when DLC < 8; recovered as last non-empty value; verified on N rows.
-- Attack-free file has a different text format (regex parser), no R/T flag, extra field.
-- Excel corrupts the files; use text editor or pandas.
-- (add your own: header lines, malformed rows, counts)
+| Capture | Frames | Injected (`T`) | Duration (s) | Distinct IDs |
+|---|---:|---:|---:|---:|
+| normal | 988,871 | 0 | 506.4 | 27 |
+| dos | 3,665,771 | 587,521 | 2,832.7 | 27 |
+| fuzzy | 3,838,860 | 491,847 | 5,487.2 | 2,048 |
+| gear | 4,443,142 | 597,252 | 8,019.0 | 26 |
+| rpm | 4,621,702 | 654,897 | 10,179.0 | 26 |
 
-## 6. Proposed window labelling rule
-Window length ..., rule ..., resulting attack share per file ..., reasons and consequences ...
+These are parser outputs, not a guarantee that every release of the source
+dataset has the same counts. Compare them with the official dataset description
+after recording its version and download source. Whole-file frames/second
+includes long capture gaps and should not be interpreted as active bus load.
 
-## 7. Limits of HCRL for our bench
-(the conclusions from Step 2.9)
+## Normal capture parsing
+
+The checked normal capture has 988,872 physical lines: 988,871 parsed CAN frames
+and one final timestamp-only line. The strict loader accepts that trailer only
+when it is the final nonblank line. It rejects malformed nonterminal lines,
+invalid DLC/payload lengths, out-of-range IDs/bytes, and unsorted timestamps.
+Notebook 03 prints the full loader report so the count can be rechecked whenever
+the raw file changes.
+
+## Attack capture parsing
+
+Attack captures are headerless CSVs with `timestamp`, `can_id`, `dlc`, up to
+eight data bytes, and an `R`/`T` flag. For DLC below eight the flag occupies the
+column immediately after the final data byte; for DLC 8 it is in the final
+column. The loader selects that position using DLC instead of horizontal
+forward-fill. It validates each frame before saving the standardized Parquet
+schema.
+
+## Analysis limitations
+
+- Burst boundaries are inferred from injected-frame gaps, not supplied event
+  ground truth.
+- HCRL feature AUCs are within-recording exploratory comparisons. They are not
+  held-out detector performance.
+- The normal recording contains a long timestamp span relative to its frame
+  count; use active segments when interpreting rates.
+- HCRL does not establish performance on the separate bench CAN network.
+- The exact official citation and dataset licence remain an explicit
+  publication prerequisite.

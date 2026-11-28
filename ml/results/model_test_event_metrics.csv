@@ -1,6 +1,6 @@
-source,quiet_windows,false_alarm_windows,false_alarms_per_hour,bursts,detected,delay_ms_median,delay_ms_p95,delay_ms_max
-dos,7069,82,417.6,60.0,60.0,200.0,200.0,200.0
-fuzzy,6643,89,482.31,60.0,60.0,200.0,200.0,300.0
-gear,6660,53,286.49,60.0,60.0,200.0,300.0,300.0
-normal,1003,0,0.0,,,,,
-rpm,6651,54,292.29,60.0,60.0,200.0,300.0,300.0
+source,quiet_windows,emitted_quiet_hours,false_alarm_windows,false_alarm_events,false_alarm_windows_per_emitted_quiet_hour,false_alarm_events_per_emitted_quiet_hour,false_alarms_per_hour,bursts,detected,delay_ms_median,delay_ms_p95,delay_ms_max
+dos,7069,0.1963611111111111,82,0,417.6,0.0,417.6,60.0,60.0,200.0,200.0,200.0
+fuzzy,6643,0.1845277777777778,89,0,482.31,0.0,482.31,60.0,60.0,200.0,200.0,300.0
+gear,6660,0.185,53,0,286.49,0.0,286.49,60.0,60.0,200.0,300.0,300.0
+normal,1003,0.02786111111111111,0,0,0.0,0.0,0.0,,,,,
+rpm,6651,0.18475,54,0,292.29,0.0,292.29,60.0,60.0,200.0,300.0,300.0

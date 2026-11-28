@@ -2,9 +2,9 @@
 All times are integer microseconds (t_us), relative to the first frame of the file."""
 import numpy as np
 import pandas as pd
-from pathlib import Path
+from paths import PROCESSED_DIR
 
-PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
+PROCESSED = PROCESSED_DIR
 B = [f"d{i}" for i in range(8)]
 ATTACKS = ["dos", "fuzzy", "gear", "rpm"]
 FEATURES = ["n_frames", "n_unique_ids", "unknown_share", "max_id_share", "id_entropy",
@@ -14,6 +14,8 @@ FEATURES = ["n_frames", "n_unique_ids", "unknown_share", "max_id_share", "id_ent
 def load_std(name):
     """Load a processed file with unified column names and integer-µs timestamps."""
     df = pd.read_parquet(PROCESSED / f"{name}.parquet")
+    if df.empty:
+        raise ValueError(f"{name}: processed file contains no frames")
     df = df.rename(columns={f"byte_{i}": f"d{i}" for i in range(8)})
     df = df[["timestamp", "can_id", "dlc"] + B + ["label"]].copy()
     t = np.round(df["timestamp"].to_numpy() * 1e6).astype(np.int64)
@@ -36,14 +38,24 @@ def find_bursts(df, max_gap_s=1.0):
 
 def segment_ids(t_us, gap_us):
     """Segment number of each frame; a new segment starts after a gap longer than gap_us."""
+    if len(t_us) == 0:
+        return np.empty(0, dtype=np.int64)
     return np.r_[0, np.cumsum(np.diff(t_us) > gap_us)]
 
 
 def make_baseline(normal_df, train_frac=0.6):
     """Expected frames/s per ID (index = whitelist) from the first train_frac of the normal file."""
+    if normal_df.empty:
+        raise ValueError("Cannot build a baseline from an empty normal recording")
+    if not 0 < train_frac <= 1:
+        raise ValueError("train_frac must be in (0, 1]")
+    if not normal_df["t_us"].is_monotonic_increasing:
+        raise ValueError("Normal recording timestamps must be sorted")
     cut = normal_df["t_us"].iloc[-1] * train_frac
     tr = normal_df[normal_df["t_us"] <= cut]
     dur_s = (tr["t_us"].iloc[-1] - tr["t_us"].iloc[0]) / 1e6
+    if dur_s <= 0:
+        raise ValueError("Training portion of the normal recording has zero duration")
     rate = tr["can_id"].astype(np.int64).value_counts() / dur_s
     rate.name = "rate_hz"
     return rate
@@ -51,6 +63,19 @@ def make_baseline(normal_df, train_frac=0.6):
 
 def build_windows(df, W_ms, base_rate, gap_us=100_000):
     """One row per complete, non-empty window. Reference implementation for the ESP32."""
+    if df.empty:
+        raise ValueError("Cannot build windows from an empty recording")
+    if W_ms <= 0 or int(W_ms) != W_ms:
+        raise ValueError("W_ms must be a positive integer")
+    if gap_us <= 0:
+        raise ValueError("gap_us must be positive")
+    if not df["t_us"].is_monotonic_increasing:
+        raise ValueError("Frame timestamps must be sorted")
+    if base_rate.empty or not np.isfinite(base_rate.to_numpy(dtype=float)).all():
+        raise ValueError("Baseline rates must be non-empty and finite")
+    if (base_rate <= 0).any():
+        raise ValueError("Baseline rates must be positive")
+
     W = int(W_ms * 1000)
     df = df.reset_index(drop=True)
     n = len(df)
@@ -65,6 +90,8 @@ def build_windows(df, W_ms, base_rate, gap_us=100_000):
     w = (t - seg_min) // W
     w_max = pd.Series(w).groupby(seg).transform("max").to_numpy()
     keep = w < w_max
+    if not keep.any():
+        raise ValueError("Recording contains no complete windows")
 
     # per-frame quantities, computed BEFORE dropping anything
     gap = np.r_[np.nan, np.diff(t)].astype(float)             # µs since the previous frame (any ID)
@@ -101,6 +128,8 @@ def build_windows(df, W_ms, base_rate, gap_us=100_000):
         "gap_std_us": g["gap"].std(ddof=0),
         "same_payload_share": g["same"].mean(),
     })
+    out["gap_min_us"] = out["gap_min_us"].fillna(W)
+    out["gap_std_us"] = out["gap_std_us"].fillna(0.0)
 
     # per-(window, ID) counts -> max share, entropy, deviation from expected rates
     c = d.groupby(["seg", "w", "cid"]).size().rename("c").reset_index()
@@ -142,7 +171,11 @@ def add_burst_id(win, bursts, W_ms):
 
 def excerpt(df, start_s, length_s):
     """A contiguous slice of frames, time rebased so the first frame is at t_us = 0."""
+    if start_s < 0 or length_s <= 0:
+        raise ValueError("start_s must be non-negative and length_s must be positive")
     lo, hi = start_s * 1e6, (start_s + length_s) * 1e6
     e = df[(df["t_us"] >= lo) & (df["t_us"] < hi)].copy()
+    if e.empty:
+        raise ValueError("Requested excerpt contains no frames")
     e["t_us"] = e["t_us"] - e["t_us"].iloc[0]
     return e.reset_index(drop=True)
