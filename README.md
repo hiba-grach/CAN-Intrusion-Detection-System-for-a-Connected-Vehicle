@@ -84,11 +84,13 @@ order:
 The project's shared loaders, paths, feature construction, evaluation, and
 bench logic are in `ml/src/`.
 
+
 ## Run order
 
 Run order: 01, 02, 03, 04, 05, 06, 07, 08, then the last cell of 07, then 09, 10, 11.
 Notebook 10 uses synthetic data while USE_SYNTH = True; set it to False once real bench
 recordings are in ml/data/bench. Only the model file without "_synth" goes to the firmware.
+
 
 ## Features and windows
 
@@ -102,6 +104,7 @@ and 200 ms. Window and gap settings are recorded in the project contracts;
 change the Python reference, generated vectors, model metadata, and embedded
 implementation together if those settings change.
 
+
 ## Models
 
 `ml/models/ids_tree.h` is the HCRL development model, trained by notebook 09. It is not meant
@@ -109,6 +112,7 @@ for the bench. `ml/models/ids_tree_bench.h` (no `_synth` in the name) is the dep
 trained by notebook 10 on real bench recordings. Files ending in `_synth` come from synthetic
 data and only test code paths. Notebooks are the single source of truth for both models.
 Run notebook 07's last cell after notebook 08, because it reads the window files.
+
 ## Tests
 
 Run the Python unit tests from the repository root:
