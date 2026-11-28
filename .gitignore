@@ -208,13 +208,20 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
-# Local datasets and generated analysis artifacts
+# Local datasets (large, own licence terms)
 /ml/data/raw/*
 /ml/data/processed/*
 /ml/data/bench/*
 /ml/data/bench_synth/*
-/ml/results/*
+*.parquet
+
+# Models that can be regenerated
 /ml/models/*.joblib
+
+# Secrets
+secrets.h
+*.pem
+.env
 
 # Ruff stuff:
 .ruff_cache/

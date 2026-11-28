@@ -1,16 +1,19 @@
 {
   "features": [
-    "rate_dev_rel",
-    "max_id_share",
-    "unknown_share",
-    "same_payload_share",
+    "n_frames",
     "n_unique_ids",
-    "gap_std_us"
+    "unknown_share",
+    "max_id_share",
+    "id_entropy",
+    "gap_min_us",
+    "gap_std_us",
+    "same_payload_share",
+    "rate_dev_rel"
   ],
   "window_ms": 100,
   "gap_us": 500000,
-  "max_depth": 3,
-  "nodes": 7,
+  "max_depth": 1,
+  "nodes": 3,
   "trained_on": "bench sessions S1+S2",
   "tested_on": "bench session S3",
   "synthetic": true

@@ -45,3 +45,17 @@ Baseline rates are learned from normal traffic only and saved as
 missing/extra windows separately. The parity notebook also requires
 board-generated `board_*.csv` files; Python vectors alone do not prove embedded
 parity.
+
+## Segment and window edge rules (must be identical in C)
+
+- A new segment starts at the first frame after boot, or when the gap since the previous frame
+  is strictly greater than `gap_us`. At that moment the open window is discarded, and all
+  per-segment state is cleared (window counters, last-payload table).
+- The last window of every segment (the one with the highest index) is never emitted, even if
+  it looks complete, because the device cannot know it is the last one.
+- A window is emitted when the first frame of a later window arrives.
+- Sums of gaps and of squared gaps use 64-bit integers. `gap_std_us` is the population standard
+  deviation (divide by N). Entropy uses log base 2 and skips IDs with count 0.
+- Baseline: `ml/results/baseline_ids.h` (HCRL) or `bench_baseline_ids.h` (bench) holds the
+  known IDs and expected rates. Expected count of an ID in a window = IDS_RATE_HZ * W_ms / 1000.
+- Frame CSV column order, everywhere: `t_us,can_id,dlc,d0..d7,label`.

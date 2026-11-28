@@ -1,0 +1,8 @@
+source,windows,FP,FPR,FPR_on_label0,FPR_95ci,attack_windows,recall,recall_95ci,precision
+dos_max,1039,0,0.0,0.0,"(np.float64(0.0), np.float64(0.006))",400.0,0.9975,"(np.float64(0.986), np.float64(0.9996))",1.0
+dos_mid,1039,0,0.0,0.0,"(np.float64(-0.0), np.float64(0.006))",399.0,1.0,"(np.float64(0.9905), np.float64(1.0))",1.0
+fuzzy_high,1039,0,0.0,0.0,"(np.float64(-0.0), np.float64(0.006))",399.0,1.0,"(np.float64(0.9905), np.float64(1.0))",1.0
+fuzzy_low,1039,0,0.0,0.0,"(np.float64(-0.0), np.float64(0.006))",399.0,1.0,"(np.float64(0.9905), np.float64(1.0))",1.0
+normal,2398,0,0.0,0.0,"(np.float64(-0.0), np.float64(0.0016))",,,,
+spoof_high,1039,0,0.0,0.0,"(np.float64(0.0), np.float64(0.006))",400.0,0.9975,"(np.float64(0.986), np.float64(0.9996))",1.0
+spoof_low,1039,0,0.0,0.0,"(np.float64(-0.0), np.float64(0.006))",399.0,1.0,"(np.float64(0.9905), np.float64(1.0))",1.0

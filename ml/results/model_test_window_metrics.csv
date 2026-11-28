@@ -1,0 +1,6 @@
+source,windows,FP,FPR,FPR_on_label0,FPR_95ci,attack_windows,recall,recall_95ci,precision
+dos,9899,31,0.00439,0.00439,"(np.float64(0.0031), np.float64(0.0062))",2830.0,1.0,"(np.float64(0.9986), np.float64(1.0))",0.98916
+fuzzy,9822,36,0.00542,0.00542,"(np.float64(0.0039), np.float64(0.0075))",3179.0,1.0,"(np.float64(0.9988), np.float64(1.0))",0.9888
+gear,8800,0,0.0,0.0,"(np.float64(-0.0), np.float64(0.0006))",2140.0,0.99439,"(np.float64(0.9902), np.float64(0.9968))",1.0
+normal,1003,0,0.0,0.0,"(np.float64(0.0), np.float64(0.0038))",,,,
+rpm,8797,2,0.0003,0.0003,"(np.float64(0.0001), np.float64(0.0011))",2146.0,0.99534,"(np.float64(0.9914), np.float64(0.9975))",0.99906

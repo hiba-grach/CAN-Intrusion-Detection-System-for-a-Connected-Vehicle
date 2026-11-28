@@ -1,0 +1,6 @@
+file,segments,total_s,active_s,active_frames_per_s
+normal,1,506.4,506.4,1952.6
+dos,6,2832.7,2809.6,1304.7
+fuzzy,6,5487.2,2945.9,1303.1
+gear,6,8019.0,2430.1,1828.4
+rpm,9,10179.0,2432.5,1900.0

@@ -26,6 +26,20 @@ dataset has the same counts. Compare them with the official dataset description
 after recording its version and download source. Whole-file frames/second
 includes long capture gaps and should not be interpreted as active bus load.
 
+## Active-time inventory (segments split at gaps > 100 ms)
+
+| Capture | Segments | Total span (s) | Active time (s) | Active frames/s | Largest timestamp jump (s) |
+|---|---:|---:|---:|---:|---:|
+| normal | 1 | 506.4 | 506.4 | 1952.6 | 0.006 |
+| dos | 6 | 2832.7 | 2809.6 | 1304.7 | 22.358 |
+| fuzzy | 6 | 5487.2 | 2945.9 | 1303.1 | 2539.482 |
+| gear | 6 | 8019.0 | 2430.1 | 1828.4 | 5588.126 |
+| rpm | 9 | 10179.0 | 2432.5 | 1900.0 | 7744.935 |
+
+Each attack file contains one large timestamp jump plus a few short silences of 0.1 to 0.7 s.
+The cause is not established from the data. Whole-file frames per second therefore understates
+the real bus rate and must not be used for bus load. Source: `ml/results/active_rates.csv`.
+
 ## Normal capture parsing
 
 The checked normal capture has 988,872 physical lines: 988,871 parsed CAN frames
