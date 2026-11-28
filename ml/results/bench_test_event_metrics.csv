@@ -1,8 +1,0 @@
-source,quiet_windows,emitted_quiet_hours,false_alarm_windows,false_alarm_events,false_alarm_windows_per_emitted_quiet_hour,false_alarm_events_per_emitted_quiet_hour,false_alarms_per_hour,bursts,detected,delay_ms_median,delay_ms_p95,delay_ms_max
-dos_max,633,0.017583333333333333,0,0,0.0,0.0,0.0,8.0,8.0,200.0,200.0,200.0
-dos_mid,633,0.017583333333333333,0,0,0.0,0.0,0.0,8.0,8.0,200.0,200.0,200.0
-fuzzy_high,633,0.017583333333333333,0,0,0.0,0.0,0.0,8.0,8.0,200.0,200.0,200.0
-fuzzy_low,633,0.017583333333333333,0,0,0.0,0.0,0.0,8.0,8.0,200.0,200.0,200.0
-normal,2398,0.06661111111111111,0,0,0.0,0.0,0.0,,,,,
-spoof_high,633,0.017583333333333333,0,0,0.0,0.0,0.0,8.0,8.0,200.0,200.0,200.0
-spoof_low,633,0.017583333333333333,0,0,0.0,0.0,0.0,8.0,8.0,200.0,200.0,200.0
