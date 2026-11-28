@@ -1,0 +1,17 @@
+{
+  "features": [
+    "rate_dev_rel",
+    "max_id_share",
+    "unknown_share",
+    "same_payload_share",
+    "n_unique_ids",
+    "gap_std_us"
+  ],
+  "window_ms": 100,
+  "gap_us": 500000,
+  "max_depth": 3,
+  "nodes": 7,
+  "trained_on": "bench sessions S1+S2",
+  "tested_on": "bench session S3",
+  "synthetic": true
+}

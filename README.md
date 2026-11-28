@@ -96,6 +96,12 @@ and 200 ms. Window and gap settings are recorded in the project contracts;
 change the Python reference, generated vectors, model metadata, and embedded
 implementation together if those settings change.
 
+To retrain and export both shipped models with all nine features:
+
+```bash
+python ml/src/retrain_all9.py
+```
+
 ## Tests
 
 Run the Python unit tests from the repository root:
