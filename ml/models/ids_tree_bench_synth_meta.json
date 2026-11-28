@@ -1,0 +1,20 @@
+{
+  "features": [
+    "n_frames",
+    "n_unique_ids",
+    "unknown_share",
+    "max_id_share",
+    "id_entropy",
+    "gap_min_us",
+    "gap_std_us",
+    "same_payload_share",
+    "rate_dev_rel"
+  ],
+  "window_ms": 100,
+  "gap_us": 500000,
+  "max_depth": 1,
+  "nodes": 3,
+  "trained_on": "bench sessions S1+S2",
+  "tested_on": "bench session S3",
+  "synthetic": true
+}

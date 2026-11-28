@@ -84,3 +84,15 @@ embedded implementation together.
 Passing Python tests validates the Python contract only. Real bench captures,
 firmware-generated vectors, and parity comparison are separate evidence and
 must not be claimed until those files are available and checked.
+
+## Frozen decisions
+
+| Item | Value |
+|---|---|
+| Label rule | `label_any`: a window is an attack if it contains at least one injected frame |
+| HCRL window / gap | 100 ms / 100,000 us |
+| Bench window / gap | chosen by the rule in notebook 10 (default 100 ms) / 500,000 us |
+| Burst definition | injected frames less than 1.0 s apart |
+| Baseline | first 60% of the normal HCRL file; first-session (S1) normal runs on the bench |
+| Alarm | 2 of 3 consecutive windows predicted as attack |
+| Deployed model | `ids_tree_bench.h` only (trained on real bench data). `ids_tree.h` is the HCRL development model |

@@ -1,4 +1,4 @@
-# Bench recording protocol (B -> A)
+# Bench recording protocol 
 
 ## Logger
 - A separate ESP32 + SN65HVD230, TWAI in LISTEN-ONLY, 500 kbit/s. It never transmits.
